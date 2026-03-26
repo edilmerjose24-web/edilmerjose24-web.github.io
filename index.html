@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palomino - Euro Truck Simulator 2</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos del Widget de Ranking */
+        .ranking-container {
+            position: absolute;
+            right: 8%;
+            bottom: 120px;
+            z-index: 10;
+        }
+
+        .ranking-card {
+            background: rgba(0, 20, 40, 0.85);
+            border: 2px solid #00d2ff;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
+            min-width: 220px;
+            transition: all 0.5s ease;
+        }
+
+        .top-label {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #00ffaa;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .rank-number {
+            display: block;
+            font-size: 5.5rem;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1;
+            margin: 10px 0;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        .certified-by {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .mini-logo-ps {
+            height: 35px;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.5));
+        }
+
+        /* EFECTO DORADO PARA EL TOP #1 */
+        .rank-gold {
+            border-color: #ffde59 !important;
+            box-shadow: 0 0 40px rgba(255, 222, 89, 0.7) !important;
+            background: rgba(45, 35, 5, 0.9) !important;
+        }
+        .rank-gold .top-label, .rank-gold .rank-number {
+            color: #ffde59 !important;
+            text-shadow: 0 0 25px rgba(255, 222, 89, 0.9) !important;
+        }
+
+        @media (max-width: 1024px) {
+            .ranking-container { position: relative; right: auto; bottom: auto; margin-top: 40px; display: flex; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+    <div class="logo">Euro Truck Simulator 2</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="conductores.html">Conductores</a></li>
+        <li><a href="kilometrajes.html">Kilometrajes</a></li> 
+        <li><a href="acerca.html">Acerca de</a></li>
+    </ul>
+</nav>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="main-title">PALOMINO</h1>
+            <p class="hero-description">
+                Conduce para Expreso Internacional Palomino, <br>
+                aprende de los mejores y vive la experiencia <br>
+                única de ser parte del #1
+            </p>
+            <a href="https://hub.truckyapp.com/vtc/Turismo-palomino/apply" class="btn-join" target="_blank">ÚNETE A LA EMPRESA</a>
+        </div>
+
+        <div class="ranking-container">
+            <div id="ranking-card" class="ranking-card">
+                <span class="top-label">RANKING</span>
+                <span id="rank-number" class="rank-number">...</span>
+                <p class="certified-by">Certificado por Peru Server</p>
+                <img src="peru_server.png" alt="Peru Server" class="mini-logo-ps">
+            </div>
+        </div>
+
+        <div class="hero-footer">
+            <span>Fundada El 27/09/2025</span>
+            <span id="ranking-period">Ranking General 2026</span>
+            <span>www.peruserver.pe</span>
+        </div>
+    </section>
+
+    <script>
+        async function actualizarRanking() {
+            const rankNum = document.getElementById('rank-number');
+            const rankCard = document.getElementById('ranking-card');
+            
+            // Usamos la URL sin el mes específico para obtener el acumulado total
+            const urlAPI = "https://api.mdcdev.me/v2/peruserver/trucky/top-km?year=2026";
+
+            try {
+                const response = await fetch(urlAPI);
+                const data = await response.json();
+
+                // Buscamos a Palomino [EIP]
+                const empresa = data.find(e => 
+                    e.name.toUpperCase().includes("PALOMINO") || 
+                    e.tag === "[EIP]"
+                );
+
+                if (empresa) {
+                    const posicion = empresa.rank;
+                    rankNum.innerText = `#${posicion}`;
+
+                    // Activar el brillo dorado si son el primer lugar
+                    if (posicion === 1) {
+                        rankCard.classList.add('rank-gold');
+                    } else {
+                        rankCard.classList.remove('rank-gold');
+                    }
+                } else {
+                    rankNum.innerText = "N/A";
+                }
+            } catch (error) {
+                console.error("Error conectando a la API de Peru Server:", error);
+                rankNum.innerText = "#1"; // Respaldo visual
+            }
+        }
+
+        // Carga inicial y actualización cada 15 min
+        actualizarRanking();
+        setInterval(actualizarRanking, 900000);
+    </script>
+
+</body>
+</html>

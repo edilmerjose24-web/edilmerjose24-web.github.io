@@ -1,0 +1,318 @@
+/* CONFIGURACIÓN GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #000;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* NAVEGACIÓN */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+}
+
+.logo {
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #ff1a1a;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* SECCIÓN HERO (INICIO) - POSICIÓN INALTERADA */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), 
+                url('fondo_buses.jpg') no-repeat center center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; 
+    align-items: flex-start;     
+    padding: 140px 8% 0;         /* POSICIÓN MANTENIDA EXACTAMENTE */
+    position: relative;
+    color: white;
+}
+
+/* TÍTULO "PALOMINO" - LOOK PRO NEÓN */
+.main-title {
+    font-size: 8rem;
+    font-weight: 900;
+    color: #ff1a1a; /* Rojo Palomino Base */
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 0.8;
+    margin-bottom: 20px;
+    
+    /* EFECTO PRO: Sombra de Texto Neón Agresiva */
+    text-shadow: 
+        0 0 10px rgba(255, 26, 26, 0.7),
+        0 0 20px rgba(255, 26, 26, 0.5),
+        0 0 30px rgba(255, 26, 26, 0.3),
+        2px 2px 4px rgba(0, 0, 0, 0.8); /* Sombra oscura para profundidad */
+    
+    /* Opcional: Animación de pulso neón */
+    animation: neonPulse 2s infinite alternate;
+}
+
+/* DESCRIPCIÓN HERO - LOOK MÁS TÉCNICO Y LEGIBLE */
+.hero-description {
+    font-size: 1.4rem;
+    max-width: 600px;
+    margin-bottom: 35px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+    
+    /* EFECTO PRO: Fondo sutil y sombra de caja para legibilidad técnica */
+    background: rgba(0, 0, 0, 0.2);
+    padding: 10px 15px;
+    border-radius: 4px;
+    border-left: 3px solid rgba(255, 26, 26, 0.5); /* Detalle rojo técnico */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* BOTÓN ÚNETE - MANTENIDO LOOK PRO ANIMADO */
+.btn-join {
+    position: relative;
+    display: inline-block;
+    padding: 18px 45px;
+    background: #ffde59;
+    color: black;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    border-radius: 50px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 20px rgba(255, 222, 89, 0.4);
+    border: none;
+}
+
+.btn-join::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    transition: all 0.6s;
+}
+
+.btn-join:hover::before {
+    left: 100%;
+}
+
+.btn-join:hover {
+    transform: translateY(-5px) scale(1.03);
+    background: #ffcc00;
+    box-shadow: 0 10px 25px rgba(255, 222, 89, 0.6);
+}
+
+/* FOOTER DEL HERO - MANTENIDO */
+.hero-footer {
+    position: absolute;
+    bottom: 30px;
+    width: 84%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: rgba(255,255,255,0.8);
+}
+
+/* SECCIÓN ACERCA DE - MANTENIDO VERDE OSCURO */
+/* --- SECCIÓN ACERCA DE (LOOK PRO) --- */
+/* Busca esta parte en tu style.css y asegúrate de que esté así: */
+
+.about-section {
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #002b1b, #000000); 
+    padding: 160px 8% 80px; /* Aumenté el padding superior para el menú fixed */
+    display: flex;
+    align-items: center;
+}
+
+/* Elimina la llave de cierre extra '}}' que tenías al final de .about-gallery img:hover */
+.about-container {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* TÍTULO CON GLOW */
+.about-column-text h2 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.red-text { 
+    color: #ff1a1a; 
+    text-shadow: 0 0 15px rgba(255, 26, 26, 0.6); /* Brillo rojo pro */
+}
+
+/* PANEL DE TEXTO TÉCNICO */
+.about-column-text {
+    background: rgba(255, 255, 255, 0.03); /* Fondo muy sutil */
+    padding: 40px;
+    border-radius: 15px;
+    border-left: 4px solid #ff1a1a; /* Línea de mando Palomino */
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px); /* Efecto cristal pro */
+}
+
+.about-column-text h3 {
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #ffde59; /* Amarillo para resaltar preguntas */
+    text-transform: uppercase;
+}
+
+.about-column-text p {
+    margin-bottom: 25px;
+    line-height: 1.8;
+    text-align: justify;
+    font-size: 1.1rem;
+    color: #e0e0e0;
+}
+
+/* LOGOS CON REFLEJO */
+.about-logos {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.logo-item {
+    height: 65px;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.2));
+    transition: 0.3s ease;
+}
+
+.logo-item:hover {
+    transform: translateY(-5px);
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.4));
+}
+
+/* GALERÍA DE IMÁGENES PRO */
+.about-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.about-gallery img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: zoom-in;
+}
+
+.about-gallery img:hover {
+    transform: scale(1.05) rotate(1deg); /* Un pequeño giro al pasar el mouse */
+    border: 1px solid #ff1a1a; /* Borde rojo al enfocar */
+    box-shadow: 0 0 25px rgba(255, 26, 26, 0.4);
+}}
+
+/* DISEÑO DEL MODAL (IMAGEN EN GRANDE) - MANTENIDO */
+.modal-overlay {
+    display: none; 
+    position: fixed; 
+    z-index: 2000; 
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    cursor: zoom-out;
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 10px;
+    animation: zoom 0.3s;
+}
+
+@keyframes zoom {
+    from {transform: scale(0)} 
+    to {transform: scale(1)}
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px; right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ANIMACIONES */
+@keyframes neonPulse {
+    0% {
+        text-shadow: 
+            0 0 10px rgba(255, 26, 26, 0.7),
+            0 0 20px rgba(255, 26, 26, 0.5),
+            0 0 30px rgba(255, 26, 26, 0.3),
+            2px 2px 4px rgba(0, 0, 0, 0.8);
+    }
+    100% {
+        text-shadow: 
+            0 0 15px rgba(255, 26, 26, 0.9),
+            0 0 25px rgba(255, 26, 26, 0.7),
+            0 0 35px rgba(255, 26, 26, 0.5),
+            2px 2px 4px rgba(0, 0, 0, 0.8);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .main-title { font-size: 5rem; }
+    .about-gallery img:hover {
+    transform: scale(1.05) rotate(1deg);
+    border: 1px solid #ff1a1a;
+    box-shadow: 0 0 25px rgba(255, 26, 26, 0.4);

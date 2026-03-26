@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Las Leyendas - Palomino</title>
+    <style>
+        body {
+            background-color: #0d0d12;
+            color: white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0; padding: 0; text-align: center;
+        }
+
+        /* BARRA DE NAVEGACIÓN SIMPLIFICADA */
+        .navbar {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ff4b2b;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-logo { font-weight: bold; font-size: 1.1em; color: #fff; letter-spacing: 1px; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 8px 20px;
+            border: 1px solid transparent;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { 
+            color: #ff4b2b; 
+            border: 1px solid #ff4b2b;
+            border-radius: 5px;
+        }
+
+        /* CONTENIDO */
+        .container { padding: 40px 20px; }
+        
+        .main-title { 
+            color: #ff4b2b; 
+            font-size: 3.5em; 
+            margin-bottom: 10px; 
+            text-shadow: 0 0 15px rgba(255, 75, 43, 0.4); 
+            text-transform: uppercase;
+        }
+        .subtitle { color: #888; margin-bottom: 40px; }
+        
+        .role-section { margin-top: 60px; }
+        
+        .role-title {
+            text-transform: uppercase; font-size: 1.8em;
+            border-bottom: 2px solid; display: inline-block;
+            padding: 0 40px 10px; margin-bottom: 30px;
+        }
+
+        .drivers-grid {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 25px;
+            max-width: 1400px; margin: 0 auto;
+        }
+
+        .driver-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px; border-radius: 12px; border: 2px solid;
+            width: 480px; box-sizing: border-box; transition: 0.3s;
+        }
+        .driver-card:hover { transform: translateY(-5px); }
+        
+        .trucky-badge { width: 100%; border-radius: 8px; display: block; margin-bottom: 15px; }
+        
+        .view-profile {
+            display: inline-block; text-decoration: none;
+            font-size: 0.85em; font-weight: bold; text-transform: uppercase;
+            padding: 8px 20px; border: 1px solid; border-radius: 4px;
+            transition: 0.2s;
+            background: rgba(0,0,0,0.3);
+        }
+
+        /* COLORES POR CATEGORÍA */
+        .color-jefe { color: #ff4b2b; border-color: #ff4b2b; }
+        .card-jefe { border-color: #ff4b2b; }
+        .btn-jefe { color: #ff4b2b; border-color: #ff4b2b; }
+
+        .color-a3c { color: #2ecc71; border-color: #2ecc71; }
+        .card-a3c { border-color: #2ecc71; }
+        .btn-a3c { color: #2ecc71; border-color: #2ecc71; }
+
+        .color-a3b { color: #f1c40f; border-color: #f1c40f; }
+        .card-a3b { border-color: #f1c40f; }
+        .btn-a3b { color: #f1c40f; border-color: #f1c40f; }
+
+        .color-a3a { color: #ffffff; border-color: #ffffff; }
+        .card-a3a { border-color: #ffffff; }
+        .btn-a3a { color: #ffffff; border-color: #ffffff; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">EURO TRUCK SIMULATOR 2</div>
+        <div class="nav-links">
+            <a href="index.html">← INICIO</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="main-title">LAS LEYENDAS</h1>
+        <p class="subtitle">Personal clasificado por categoría de licencia y mando</p>
+
+        <div class="role-section">
+            <div class="role-title color-jefe">Jefe</div>
+            <div id="grid-admin" class="drivers-grid"></div>
+        </div>
+
+        <div class="role-section">
+            <div class="role-title color-a3c">Conductores Categoría A3C</div>
+            <div id="grid-a3c" class="drivers-grid"></div>
+        </div>
+
+        <div class="role-section">
+            <div class="role-title color-a3b">Conductores Categoría A3B</div>
+            <div id="grid-a3b" class="drivers-grid"></div>
+        </div>
+
+        <div class="role-section">
+            <div class="role-title color-a3a">Conductores Categoría A3A</div>
+            <div id="grid-a3a" class="drivers-grid"></div>
+        </div>
+    </div>
+
+    <script>
+        const staff = {
+            admin: [232982],
+            a3c: [250976, 235324, 235477, 259573, 81368, 254400],
+            a3b: [249863, 257596],
+            a3a: [262173, 262339, 261817, 261516]
+        };
+
+        function crearTarjeta(id, clase) {
+            return `
+                <div class="driver-card card-${clase}">
+                    <a href="https://hub.truckyapp.com/user/${id}" target="_blank">
+                        <img src="https://e.truckyapp.com/user/${id}/badge?lang=es" class="trucky-badge">
+                    </a>
+                    <a href="https://hub.truckyapp.com/user/${id}" class="view-profile btn-${clase}" target="_blank">VER PERFIL COMPLETO</a>
+                </div>`;
+        }
+
+        function cargar() {
+            staff.admin.forEach(id => document.getElementById('grid-admin').innerHTML += crearTarjeta(id, 'jefe'));
+            staff.a3c.forEach(id => document.getElementById('grid-a3c').innerHTML += crearTarjeta(id, 'a3c'));
+            staff.a3b.forEach(id => document.getElementById('grid-a3b').innerHTML += crearTarjeta(id, 'a3b'));
+            staff.a3a.forEach(id => document.getElementById('grid-a3a').innerHTML += crearTarjeta(id, 'a3a'));
+        }
+
+        window.onload = cargar;
+    </script>
+</body>
+</html>
